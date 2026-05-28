@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exploring the Word 'Sustainable' 🌱</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ===== TEACHER CONFIG NOTE =====
+   To set a default teacher email, find the line:
+   const TEACHER_EMAIL = '';
+   and add your email inside the quotes.
+   ================================ */
+
+:root {
+  --cream:       #F3EDE0;
+  --parchment:   #FBF7EE;
+  --forest:      #2B4B1A;
+  --sage:        #527A35;
+  --sage-light:  #E5F0D8;
+  --terra:       #B86040;
+  --terra-light: #FAE9E2;
+  --stone:       #6B6557;
+  --border:      #D6CDB8;
+  --card:        #FEFCF6;
+  --text:        #28251F;
+  --focus-ring:  #B86040;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Atkinson Hyperlegible', Georgia, serif;
+  background: var(--cream);
+  color: var(--text);
+  font-size: 18px;
+  line-height: 1.85;
+  letter-spacing: 0.035em;
+  word-spacing: 0.08em;
+  min-height: 100vh;
+  padding-bottom: 80px;
+}
+
+/* ─── HEADER ─── */
+.header {
+  background: var(--forest);
+  color: #fff;
+  padding: 16px 24px;
+  position: sticky; top: 0; z-index: 200;
+  display: flex; align-items: center; gap: 14px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.18);
+}
+.header-emoji { font-size: 1.5rem; }
+.header-title { font-size: 1rem; font-weight: 700; letter-spacing: 0.07em; flex: 1; }
+
+/* leaf progress */
+.leaves { display: flex; gap: 7px; }
+.leaf {
+  width: 18px; height: 18px;
+  background: rgba(255,255,255,0.22);
+  border-radius: 80% 0;
+  transform: rotate(-45deg);
+  transition: background 0.4s, transform 0.4s;
+}
+.leaf.done { background: #A2D47A; transform: rotate(-45deg) scale(1.15); }
+
+/* ─── LAYOUT ─── */
+.wrap { max-width: 660px; margin: 0 auto; padding: 36px 20px 20px; }
+
+/* ─── SECTIONS ─── */
+.section { display: none; }
+.section.active { display: block; animation: rise 0.45s ease both; }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── CARDS ─── */
+.card {
+  background: var(--card);
+  border-radius: 18px;
+  padding: 32px;
+  box-shadow: 0 4px 20px rgba(43, 75, 26, 0.09);
+  border: 1.5px solid var(--border);
+  margin-bottom: 20px;
+}
+.card + .card { margin-top: -4px; }
+
+.chip {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--stone);
+  background: var(--sage-light);
+  border-radius: 50px;
+  padding: 4px 14px;
+  margin-bottom: 14px;
+}
+.card-title {
+  font-size: 1.55rem; font-weight: 700;
+  color: var(--forest); line-height: 1.25; margin-bottom: 14px;
+}
+.card-body { color: #3A3530; margin-bottom: 18px; }
+.soft-note {
+  font-size: 0.88rem; color: var(--stone); font-style: italic; margin-bottom: 20px;
+}
+
+/* ─── INFO PANELS ─── */
+.info-row {
+  display: flex; align-items: flex-start; gap: 16px;
+  background: var(--sage-light);
+  border-radius: 12px; padding: 16px 18px;
+  margin-bottom: 12px;
+  border-left: 5px solid var(--sage);
+}
+.info-row.terra { background: var(--terra-light); border-left-color: var(--terra); }
+.info-row .ico { font-size: 1.6rem; flex-shrink: 0; margin-top: 2px; }
+.info-row .label { font-weight: 700; color: var(--forest); display: block; }
+
+/* ─── WORD DISPLAY ─── */
+.big-word {
+  font-size: clamp(2rem, 6vw, 3rem);
+  font-weight: 700;
+  text-align: center;
+  padding: 22px 20px;
+  background: linear-gradient(135deg, #DFF0CC, #C8E4A8);
+  border-radius: 14px;
+  margin: 20px 0;
+  letter-spacing: 0.1em;
+  line-height: 1.3;
+}
+.w-sustain { color: #2B4B1A; }
+.w-plus    { color: #888; font-size: 0.45em; vertical-align: middle; display: inline-block; margin: 0 6px; }
+.w-able    { color: #B86040; }
+
+/* ─── SORT ACTIVITY ─── */
+.sort-counter {
+  text-align: center; font-size: 0.9rem; color: var(--stone); margin-bottom: 16px;
+}
+.sort-card {
+  background: linear-gradient(135deg, #FFF8F0, #FEF3E6);
+  border: 2px solid var(--border); border-radius: 16px;
+  padding: 28px 20px; text-align: center;
+  margin-bottom: 14px; min-height: 130px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  animation: rise 0.3s ease;
+}
+.sort-card .s-emoji { font-size: 2.6rem; }
+.sort-card .s-label { font-size: 1.15rem; font-weight: 700; }
+.sort-card .s-hint  { font-size: 0.85rem; color: var(--stone); }
+
+.sort-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+.sort-btn {
+  padding: 16px 12px; border-radius: 12px; border: 2.5px solid;
+  font-family: inherit; font-size: 1rem; font-weight: 700; cursor: pointer;
+  transition: all 0.18s; display: flex; align-items: center; justify-content: center; gap: 7px;
+}
+.sort-btn:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
+.sort-btn.yes { background: #EAF5DF; border-color: var(--sage); color: var(--forest); }
+.sort-btn.yes:hover:not(:disabled) { background: var(--sage); color: #fff; transform: translateY(-2px); }
+.sort-btn.no  { background: #FDE9E2; border-color: #B86040; color: #7A2E10; }
+.sort-btn.no:hover:not(:disabled)  { background: #B86040; color: #fff; transform: translateY(-2px); }
+.sort-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.sort-feedback {
+  display: none; border-radius: 12px; padding: 14px 18px;
+  font-weight: 700; animation: rise 0.3s ease; margin-bottom: 12px;
+}
+.sort-feedback.ok   { background: #EAF5DF; color: var(--forest); border: 2px solid var(--sage); }
+.sort-feedback.info { background: #FFF3E0; color: #7A4000; border: 2px solid #EAA040; }
+
+/* ─── INPUTS ─── */
+.field { margin-bottom: 22px; }
+.field label {
+  display: block; font-weight: 700; color: var(--forest); margin-bottom: 8px; font-size: 0.95rem;
+}
+.field label .opt { font-weight: 400; color: var(--stone); font-size: 0.82rem; font-style: italic; }
+
+input[type="text"], input[type="email"], textarea {
+  width: 100%;
+  font-family: inherit; font-size: 1rem; line-height: 1.7;
+  letter-spacing: 0.035em; background: var(--cream);
+  border: 2px solid var(--border); border-radius: 10px;
+  padding: 13px 16px; color: var(--text); transition: border-color 0.2s;
+}
+input[type="text"]:focus, input[type="email"]:focus, textarea:focus {
+  border-color: var(--sage); outline: none; background: #fff;
+}
+textarea { resize: vertical; min-height: 90px; }
+
+/* ─── CHECKBOXES ─── */
+.check-list { display: flex; flex-direction: column; gap: 10px; margin: 16px 0; }
+.check-item {
+  display: flex; align-items: center; gap: 14px;
+  padding: 13px 16px; border-radius: 10px;
+  border: 2px solid var(--border); cursor: pointer;
+  transition: border-color 0.18s, background 0.18s;
+  user-select: none;
+}
+.check-item:hover { border-color: var(--sage); background: #EFF7E5; }
+.check-item.ticked { border-color: var(--sage); background: #EAF5DF; }
+.check-item input[type="checkbox"] {
+  width: 22px; height: 22px; accent-color: var(--sage);
+  cursor: pointer; flex-shrink: 0;
+  background: transparent; border: none; padding: 0;
+}
+
+/* ─── BUTTONS ─── */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 13px 26px; border-radius: 50px; border: none;
+  font-family: inherit; font-size: 1rem; font-weight: 700;
+  cursor: pointer; transition: all 0.2s; letter-spacing: 0.04em;
+  text-decoration: none;
+}
+.btn:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
+.btn-green { background: var(--sage); color: #fff; }
+.btn-green:hover { background: var(--forest); transform: translateY(-2px); box-shadow: 0 4px 14px rgba(43,75,26,0.2); }
+.btn-dark  { background: var(--forest); color: #fff; }
+.btn-dark:hover  { background: #1A2E0E; transform: translateY(-2px); }
+.btn-ghost {
+  background: transparent; color: var(--stone);
+  border: 1.5px dashed var(--border); padding: 11px 22px; font-size: 0.9rem;
+}
+.btn-ghost:hover { border-color: var(--stone); color: var(--text); }
+.btn-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 26px; }
+
+/* ─── RESULTS ─── */
+.result-block {
+  background: var(--sage-light); border-radius: 11px;
+  padding: 16px 18px; margin-bottom: 12px;
+  border-left: 4px solid var(--sage);
+}
+.result-block .rl { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.11em; color: var(--stone); margin-bottom: 4px; }
+.result-block .rv p { margin-bottom: 4px; }
+
+.email-box {
+  background: linear-gradient(135deg, #E4F2D6, #D0E8B8);
+  border: 2px solid #98C870; border-radius: 16px; padding: 28px; margin: 24px 0;
+}
+.email-box h3 { font-size: 1.15rem; font-weight: 700; color: var(--forest); margin-bottom: 10px; }
+.email-box p { font-size: 0.92rem; color: #3A5020; margin-bottom: 16px; }
+
+/* ─── CELEBRATION ─── */
+.cheer {
+  background: linear-gradient(135deg, #DFF0CC, #C8E4A8);
+  border-radius: 14px; padding: 24px; text-align: center; margin-bottom: 20px;
+}
+.cheer .big { font-size: 2.2rem; margin-bottom: 8px; }
+.cheer .msg { font-weight: 700; color: var(--forest); font-size: 1.05rem; }
+
+/* ─── TTS BUTTON ─── */
+.tts-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,0.15);
+  color: #fff; border: 1.5px solid rgba(255,255,255,0.35);
+  border-radius: 50px; padding: 7px 16px;
+  font-family: inherit; font-size: 0.82rem; font-weight: 700;
+  cursor: pointer; letter-spacing: 0.05em;
+  transition: background 0.2s, border-color 0.2s;
+  white-space: nowrap; flex-shrink: 0;
+}
+.tts-btn:hover { background: rgba(255,255,255,0.28); }
+.tts-btn:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
+.tts-btn.speaking { background: rgba(184,96,64,0.75); border-color: rgba(184,96,64,0.9); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 480px) {
+  .card { padding: 20px 16px; }
+  .card-title { font-size: 1.3rem; }
+  .big-word { font-size: 1.8rem; }
+  .sort-grid { grid-template-columns: 1fr; }
+  .header-title { font-size: 0.88rem; }
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <span class="header-emoji">🌱</span>
+  <span class="header-title">Exploring: Sustainable</span>
+  <button class="tts-btn" id="tts-btn" onclick="toggleTTS()" aria-label="Read this page aloud">🔊 Read aloud</button>
+  <div class="leaves" aria-label="Progress" role="progressbar">
+    <div class="leaf" id="leaf-0"></div>
+    <div class="leaf" id="leaf-1"></div>
+    <div class="leaf" id="leaf-2"></div>
+    <div class="leaf" id="leaf-3"></div>
+    <div class="leaf" id="leaf-4"></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ══════════ WELCOME ══════════ -->
+  <div class="section active" id="sec-0">
+    <div class="card">
+      <div class="chip">Welcome</div>
+      <h1 class="card-title">Let's explore a word together 🌍</h1>
+      <p class="card-body">
+        You're invited to spend some time with the word <strong>'sustainable'</strong> — a word that comes up a lot in the world today.
+      </p>
+      <p class="card-body">
+        There are five short activities. You can take as long as you need on each one, and it's always fine to skip something if you'd rather move on.
+      </p>
+
+      <div class="info-row" style="margin-top: 22px;">
+        <span class="ico">⏳</span>
+        <div><span class="label">No time limit</span>Go at whatever pace works for you.</div>
+      </div>
+      <div class="info-row">
+        <span class="ico">🚪</span>
+        <div><span class="label">You can skip anything</span>Every activity has a skip button — use it freely.</div>
+      </div>
+      <div class="info-row">
+        <span class="ico">💬</span>
+        <div><span class="label">No wrong answers</span>In the writing parts, there's no single right response.</div>
+      </div>
+
+      <div class="field" style="margin-top: 24px;">
+        <label for="student-name-start">What's your name? <span class="opt">(optional — helps your teacher know who the work is from)</span></label>
+        <input type="text" id="student-name-start" placeholder="Type your name here…" autocomplete="given-name">
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-green" onclick="startActivity()">I'm ready to start →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ ACTIVITY 1: WORD DETECTIVE ══════════ -->
+  <div class="section" id="sec-1">
+    <div class="card">
+      <div class="chip">Activity 1 of 5 — Word Detective</div>
+      <h2 class="card-title">What's hidden inside the word? 🔍</h2>
+      <p class="card-body">
+        Big words are often made of smaller pieces. Let's pull <strong>'sustainable'</strong> apart and see what it's built from.
+      </p>
+
+      <div class="big-word" aria-label="The word sustainable is made of two parts: sustain plus able">
+        <span class="w-sustain">sustain</span><span class="w-plus">+</span><span class="w-able">able</span>
+      </div>
+
+      <div class="info-row">
+        <span class="ico">🌿</span>
+        <div>
+          <span class="label">Sustain</span>
+          To keep something going over a long period of time. To support something so it doesn't run out or break down.
+        </div>
+      </div>
+      <div class="info-row terra">
+        <span class="ico">✅</span>
+        <div>
+          <span class="label">-able</span>
+          A word ending that means "it can be done" — like <em>washable</em> (can be washed) or <em>breakable</em> (can be broken).
+        </div>
+      </div>
+      <div class="info-row" style="border-left-color: #2B4B1A; background: #DFF0CC;">
+        <span class="ico">💡</span>
+        <div>
+          <span class="label">So: sustainable =</span>
+          Something that <strong>can keep going</strong> without running out, causing lasting harm, or eventually failing.
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-green" onclick="done(0); goTo(2)">That makes sense — next →</button>
+        <button class="btn btn-ghost" onclick="done(0); goTo(2)">Skip this one</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ ACTIVITY 2: SORT IT OUT ══════════ -->
+  <div class="section" id="sec-2">
+    <div class="card">
+      <div class="chip">Activity 2 of 5 — Sort It Out</div>
+      <h2 class="card-title">Sustainable or not? ♻️</h2>
+      <p class="card-body">Each card shows something from everyday life. Is it sustainable or not?</p>
+      <p class="soft-note">This is just to get you thinking — it's not being graded. If you're not sure, just have a go.</p>
+
+      <div class="sort-counter" id="sort-counter">Card <span id="sc-now">1</span> of <span id="sc-total">8</span></div>
+
+      <div id="sort-play">
+        <div class="sort-card" id="sort-card" aria-live="polite">
+          <div class="s-emoji" id="s-emoji"></div>
+          <div class="s-label" id="s-label"></div>
+          <div class="s-hint"  id="s-hint"></div>
+        </div>
+        <div class="sort-feedback" id="sort-fb"></div>
+        <div class="sort-grid">
+          <button class="sort-btn yes" id="btn-sus"  onclick="pick(true)">✅ Sustainable</button>
+          <button class="sort-btn no"  id="btn-not"  onclick="pick(false)">❌ Not Sustainable</button>
+        </div>
+      </div>
+
+      <div id="sort-done" style="display:none">
+        <div class="cheer">
+          <div class="big">🎉</div>
+          <div class="msg">You sorted all the cards!</div>
+          <div id="sort-score-msg" style="margin-top:6px; color: var(--stone); font-weight:400; font-size:0.95rem;"></div>
+        </div>
+      </div>
+
+      <div class="btn-row" id="sort-next" style="display:none">
+        <button class="btn btn-green" onclick="done(1); goTo(3)">Next activity →</button>
+      </div>
+      <div class="btn-row" id="sort-skip">
+        <button class="btn btn-ghost" onclick="done(1); goTo(3)">Skip this activity</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ ACTIVITY 3: SENTENCE COMPLETIONS ══════════ -->
+  <div class="section" id="sec-3">
+    <div class="card">
+      <div class="chip">Activity 3 of 5 — In Your Own Words</div>
+      <h2 class="card-title">Finish these sentences ✏️</h2>
+      <p class="card-body">Even just a few words is fine. You can leave any of them blank if you'd prefer.</p>
+
+      <div class="field">
+        <label for="s1">Something is sustainable if it… <span class="opt">(optional)</span></label>
+        <input type="text" id="s1" placeholder="e.g. doesn't run out, keeps going, doesn't cause harm…">
+      </div>
+      <div class="field">
+        <label for="s2">An example of something sustainable is… <span class="opt">(optional)</span></label>
+        <input type="text" id="s2" placeholder="e.g. solar energy, recycling, growing vegetables…">
+      </div>
+      <div class="field">
+        <label for="s3">Something that is NOT sustainable is… <span class="opt">(optional)</span></label>
+        <input type="text" id="s3" placeholder="e.g. burning coal, wasting water, cutting down rainforests…">
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-green" onclick="done(2); goTo(4)">Next →</button>
+        <button class="btn btn-ghost" onclick="done(2); goTo(4)">Skip this one</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ ACTIVITY 4: MY DEFINITION ══════════ -->
+  <div class="section" id="sec-4">
+    <div class="card">
+      <div class="chip">Activity 4 of 5 — Your Definition</div>
+      <h2 class="card-title">What does it mean to you? 💬</h2>
+      <p class="card-body">
+        Have a go at writing your own definition of 'sustainable'. Use your own words — there's no perfect answer.
+      </p>
+      <p class="soft-note">You can write one sentence, a list of ideas, or just a few words — whatever feels comfortable.</p>
+
+      <div class="field">
+        <label for="mydef">Sustainable means… <span class="opt">(optional)</span></label>
+        <textarea id="mydef" rows="4" placeholder="Write whatever feels right. You could start with: 'Something is sustainable when…'"></textarea>
+      </div>
+      <div class="field">
+        <label for="myex">I could use this word in a sentence like… <span class="opt">(optional)</span></label>
+        <textarea id="myex" rows="3" placeholder="e.g. We need to find sustainable ways to grow food for everyone."></textarea>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-green" onclick="done(3); goTo(5)">Nearly there →</button>
+        <button class="btn btn-ghost" onclick="done(3); goTo(5)">Skip this one</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ ACTIVITY 5: WHERE HAVE YOU HEARD IT ══════════ -->
+  <div class="section" id="sec-5">
+    <div class="card">
+      <div class="chip">Activity 5 of 5 — Real World</div>
+      <h2 class="card-title">Where have you come across this word? 👂</h2>
+      <p class="card-body">Tick any that apply — or leave them all blank if you haven't really heard it before. Either is completely fine.</p>
+
+      <div class="check-list" id="check-list">
+        <label class="check-item"><input type="checkbox" value="On food or product packaging"> On food or product packaging</label>
+        <label class="check-item"><input type="checkbox" value="At school or in a lesson"> At school or in a lesson</label>
+        <label class="check-item"><input type="checkbox" value="On the news or TV"> On the news or TV</label>
+        <label class="check-item"><input type="checkbox" value="In a documentary"> In a documentary</label>
+        <label class="check-item"><input type="checkbox" value="In science or geography"> In science or geography</label>
+        <label class="check-item"><input type="checkbox" value="Online or on social media"> Online or on social media</label>
+        <label class="check-item"><input type="checkbox" value="From a family member or friend"> From a family member or friend</label>
+        <label class="check-item"><input type="checkbox" value="I hadn't heard it before today"> I hadn't really heard it before today</label>
+      </div>
+
+      <div class="field" style="margin-top:16px">
+        <label for="heard-other">Anywhere else? <span class="opt">(optional)</span></label>
+        <input type="text" id="heard-other" placeholder="You can write it here if you like…">
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-green" onclick="done(4); goTo(6)">See my results →</button>
+        <button class="btn btn-ghost" onclick="done(4); goTo(6)">Skip and see results</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ RESULTS & EMAIL ══════════ -->
+  <div class="section" id="sec-6">
+    <div class="card">
+      <div class="chip">All done 🌟</div>
+      <h2 class="card-title">Here's what you explored today</h2>
+      <p class="card-body">Great work spending time with this word. Here's a summary of what you did.</p>
+      <div id="results-area"></div>
+    </div>
+
+    <div class="card">
+      <div class="email-box">
+        <h3>📬 Send your results to your teacher</h3>
+        <p>Press the button below to open your email app with your answers already written in — then just press send.</p>
+        <div class="field">
+          <label for="t-email">Teacher's email address</label>
+          <input type="email" id="t-email" placeholder="teacher@school.com">
+        </div>
+        <div class="field">
+          <label for="s-name">Your name <span class="opt">(optional — so your teacher knows who sent it)</span></label>
+          <input type="text" id="s-name" placeholder="Your name here">
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-dark" onclick="sendEmail()">📧 Open in Gmail</button>
+        </div>
+        <p style="font-size:0.8rem; color: var(--stone); margin-top:12px;">
+          This opens Gmail in a new tab with your answers already filled in — you'll be able to check everything before sending.
+        </p>
+      </div>
+    </div>
+
+    <div class="card" style="text-align:center; background: linear-gradient(135deg, #DFF0CC, #C8E4A8); border-color: #98C870;">
+      <div style="font-size:2rem; margin-bottom:8px">🌱</div>
+      <div style="font-weight:700; color: var(--forest); font-size:1.1rem">Well done for exploring 'sustainable' today.</div>
+      <div style="color: var(--stone); margin-top:6px; font-size:0.95rem">It's a word that matters for the future of our planet.</div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+// ═══════════════════════════════════════════════════
+//  TEACHER CONFIG — add your email between the quotes
+// ═══════════════════════════════════════════════════
+const TEACHER_EMAIL = 'jay.raine@chiltonbridgeschool.co.uk';
+
+// ─── SORT DATA ───
+const ITEMS = [
+  { e:'🌳', l:'Planting trees',           h:'Trees grow and provide oxygen for hundreds of years',   ok:true,  x:'Yes! Trees are renewable and help the environment long-term.' },
+  { e:'⚡', l:'Burning coal for energy',   h:'Coal is a fossil fuel formed over millions of years',   ok:false, x:'Not sustainable — coal takes millions of years to form and releases CO₂ when burned.' },
+  { e:'☀️', l:'Solar panels',              h:'They use energy from the sun, which never runs out',    ok:true,  x:'Sustainable! The sun\'s energy is renewable and will last billions of years.' },
+  { e:'🍶', l:'Using a reusable bottle',   h:'Instead of buying a new plastic bottle every day',      ok:true,  x:'Sustainable! One bottle used thousands of times reduces a lot of plastic waste.' },
+  { e:'🏭', l:'Dumping waste in rivers',   h:'This affects the whole river ecosystem',                ok:false, x:'Not sustainable — it permanently damages the river and the wildlife that lives there.' },
+  { e:'🥕', l:'Growing your own food',     h:'Using a garden, allotment or window box',               ok:true,  x:'Sustainable! It can be repeated every season and reduces food miles.' },
+  { e:'💡', l:'Leaving lights on all day', h:'When no one is in the room',                            ok:false, x:'Not sustainable — it wastes energy, which may come from non-renewable sources.' },
+  { e:'🚲', l:'Cycling instead of driving',h:'For short local journeys',                              ok:true,  x:'Sustainable! Bikes produce zero emissions and can be ridden indefinitely.' },
+];
+
+// ─── STATE ───
+let sortIdx = 0, sortLog = [];
+const leafDone = [false,false,false,false,false];
+
+// ─── NAVIGATION ───
+function goTo(n) {
+  // Stop any ongoing TTS when changing section
+  if ('speechSynthesis' in window) { window.speechSynthesis.cancel(); setTTSState(false); }
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById('sec-'+n);
+  if (!el) return;
+  el.classList.add('active');
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (n === 6) buildResults();
+}
+
+function done(i) {
+  if (leafDone[i]) return;
+  leafDone[i] = true;
+  document.getElementById('leaf-'+i).classList.add('done');
+}
+
+// ─── SORT ───
+function loadSort(i) {
+  if (i >= ITEMS.length) { finishSort(); return; }
+  const it = ITEMS[i];
+  document.getElementById('sc-now').textContent = i + 1;
+  document.getElementById('s-emoji').textContent = it.e;
+  document.getElementById('s-label').textContent = it.l;
+  document.getElementById('s-hint').textContent  = it.h;
+  const fb = document.getElementById('sort-fb');
+  fb.style.display = 'none';
+  document.getElementById('btn-sus').disabled = false;
+  document.getElementById('btn-not').disabled = false;
+}
+
+function pick(yes) {
+  const it = ITEMS[sortIdx];
+  const correct = (yes === it.ok);
+  sortLog.push({ label:it.l, answer: yes ? 'Sustainable' : 'Not Sustainable', ok: correct, explain: it.x });
+
+  const fb = document.getElementById('sort-fb');
+  fb.textContent = (correct ? '✅ ' : '💭 ') + it.x;
+  fb.className = 'sort-feedback ' + (correct ? 'ok' : 'info');
+  fb.style.display = 'block';
+
+  document.getElementById('btn-sus').disabled = true;
+  document.getElementById('btn-not').disabled = true;
+
+  sortIdx++;
+  if (sortIdx >= ITEMS.length) {
+    setTimeout(finishSort, 2000);
+  } else {
+    setTimeout(() => loadSort(sortIdx), 2000);
+  }
+}
+
+function finishSort() {
+  document.getElementById('sort-play').style.display = 'none';
+  document.getElementById('sort-skip').style.display = 'none';
+  document.getElementById('sort-done').style.display = 'block';
+  document.getElementById('sort-next').style.display = 'flex';
+  const cor = sortLog.filter(r=>r.ok).length;
+  document.getElementById('sort-score-msg').textContent =
+    `You got ${cor} out of ${ITEMS.length} — remember, this was just for thinking, not for grades.`;
+  done(1);
+}
+
+// ─── CHECKBOX STYLING ───
+document.querySelectorAll('.check-item').forEach(item => {
+  const cb = item.querySelector('input[type="checkbox"]');
+  cb.addEventListener('change', () => item.classList.toggle('ticked', cb.checked));
+});
+
+// ─── BUILD RESULTS ───
+function buildResults() {
+  const area = document.getElementById('results-area');
+  let html = '';
+
+  if (sortLog.length > 0) {
+    const cor = sortLog.filter(r=>r.ok).length;
+    html += `<div class="result-block">
+      <div class="rl">Activity 2 — Sort It Out</div>
+      <div class="rv">
+        <p><strong>${cor} of ${ITEMS.length}</strong> items sorted correctly.</p>
+        ${sortLog.map(r=>`<p>${r.label} → <em>${r.answer}</em> ${r.ok?'✓':'✗'}</p>`).join('')}
+      </div>
+    </div>`;
+  }
+
+  const s1=v('s1'), s2=v('s2'), s3=v('s3');
+  if (s1||s2||s3) {
+    html += `<div class="result-block">
+      <div class="rl">Activity 3 — Sentence Completions</div>
+      <div class="rv">
+        ${s1?`<p><em>Sustainable if it…</em> ${s1}</p>`:''}
+        ${s2?`<p><em>An example…</em> ${s2}</p>`:''}
+        ${s3?`<p><em>Not sustainable…</em> ${s3}</p>`:''}
+      </div>
+    </div>`;
+  }
+
+  const def=v('mydef'), ex=v('myex');
+  if (def||ex) {
+    html += `<div class="result-block">
+      <div class="rl">Activity 4 — Your Definition</div>
+      <div class="rv">
+        ${def?`<p><em>Sustainable means…</em> ${def}</p>`:''}
+        ${ex?`<p><em>In a sentence…</em> ${ex}</p>`:''}
+      </div>
+    </div>`;
+  }
+
+  const ticked = [...document.querySelectorAll('#check-list input:checked')].map(c=>c.value);
+  const other  = v('heard-other');
+  if (ticked.length || other) {
+    html += `<div class="result-block">
+      <div class="rl">Activity 5 — Where You've Heard It</div>
+      <div class="rv">${[...ticked, other].filter(Boolean).map(t=>`<p>• ${t}</p>`).join('')}</div>
+    </div>`;
+  }
+
+  if (!html) {
+    html = `<div class="result-block"><div class="rv">You chose to skip most activities today — that's perfectly fine.</div></div>`;
+  }
+
+  area.innerHTML = html;
+  if (TEACHER_EMAIL) document.getElementById('t-email').value = TEACHER_EMAIL;
+  // Pre-fill name from welcome screen
+  const startName = (document.getElementById('student-name-start') || {}).value || '';
+  const nameField = document.getElementById('s-name');
+  if (nameField && startName && !nameField.value) nameField.value = startName;
+}
+
+// ─── EMAIL ───
+function sendEmail() {
+  const email = document.getElementById('t-email').value.trim();
+  const name  = document.getElementById('s-name').value.trim() || 'A student';
+  const date  = new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+
+  if (!email) {
+    const field = document.getElementById('t-email');
+    field.focus(); field.style.borderColor = 'var(--terra)';
+    field.setAttribute('aria-invalid','true');
+    return;
+  }
+
+  let b = `Understanding 'Sustainable' — Activity Results\n`;
+  b += `Student: ${name}\n`;
+  b += `Date: ${date}\n`;
+  b += `${'─'.repeat(44)}\n\n`;
+
+  if (sortLog.length) {
+    const cor = sortLog.filter(r=>r.ok).length;
+    b += `ACTIVITY 2 — SORT IT OUT\n`;
+    b += `Score: ${cor}/${ITEMS.length}\n`;
+    sortLog.forEach(r => b += `  • ${r.label}: "${r.answer}" — ${r.ok?'Correct ✓':'Incorrect ✗'}\n`);
+    b += `\n`;
+  }
+
+  const s1=v('s1'),s2=v('s2'),s3=v('s3');
+  if (s1||s2||s3) {
+    b += `ACTIVITY 3 — SENTENCE COMPLETIONS\n`;
+    if (s1) b += `  Something is sustainable if it… ${s1}\n`;
+    if (s2) b += `  An example of something sustainable is… ${s2}\n`;
+    if (s3) b += `  Something that is NOT sustainable is… ${s3}\n`;
+    b += `\n`;
+  }
+
+  const def=v('mydef'),ex=v('myex');
+  if (def||ex) {
+    b += `ACTIVITY 4 — STUDENT'S DEFINITION\n`;
+    if (def) b += `  Sustainable means… ${def}\n`;
+    if (ex)  b += `  Used in a sentence… ${ex}\n`;
+    b += `\n`;
+  }
+
+  const ticked = [...document.querySelectorAll('#check-list input:checked')].map(c=>c.value);
+  const other  = v('heard-other');
+  if (ticked.length||other) {
+    b += `ACTIVITY 5 — WHERE THEY'VE HEARD IT\n`;
+    [...ticked,other].filter(Boolean).forEach(t => b += `  • ${t}\n`);
+    b += `\n`;
+  }
+
+  b += `${'─'.repeat(44)}\n`;
+  b += `Sent from the 'Sustainable' vocabulary activity.\n`;
+
+  const sub = encodeURIComponent(`Vocab Activity: 'Sustainable' — ${name}`);
+  const gmailUrl = `https://mail.google.com/mail/?view=cm&to=${encodeURIComponent(email)}&su=${sub}&body=${encodeURIComponent(b)}`;
+  window.open(gmailUrl, '_blank');
+}
+
+// ─── STUDENT NAME ───
+function startActivity() {
+  const nameVal = document.getElementById('student-name-start').value.trim();
+  if (nameVal) {
+    // Pre-fill the results page name field when it exists
+    const dest = document.getElementById('s-name');
+    if (dest) dest.value = nameVal;
+  }
+  goTo(1);
+}
+
+// ─── TEXT-TO-SPEECH ───
+let ttsOn = false;
+
+// Text per section — clean, readable summaries for each screen
+const TTS_TEXT = {
+  'sec-0': 'Welcome. You are invited to explore the word sustainable — a word that comes up a lot in the world today. There are five short activities. You can take as long as you need on each one, and it is always fine to skip something if you would rather move on. There is no time limit. You can skip anything. There are no wrong answers in the writing parts.',
+  'sec-1': 'Activity 1 of 5 — Word Detective. What is hidden inside the word? Big words are often made of smaller pieces. Let us pull the word sustainable apart and see what it is built from. The word sustainable is made of two parts: sustain, and able. Sustain means: to keep something going over a long period of time, to support something so it does not run out or break down. The ending able means it can be done — like washable, which can be washed, or breakable, which can be broken. So sustainable means something that can keep going without running out, causing lasting harm, or eventually failing.',
+  'sec-2': 'Activity 2 of 5 — Sort It Out. Each card shows something from everyday life. Is it sustainable, or not sustainable? Press Sustainable or Not Sustainable for each one. This is just to get you thinking — it is not being graded.',
+  'sec-3': 'Activity 3 of 5 — In Your Own Words. Finish these sentences. Even just a few words is fine. You can leave any of them blank if you would prefer. The three sentences to complete are: Something is sustainable if it… An example of something sustainable is… Something that is NOT sustainable is…',
+  'sec-4': 'Activity 4 of 5 — Your Definition. Have a go at writing your own definition of the word sustainable. Use your own words — there is no perfect answer. You can write one sentence, a list of ideas, or just a few words — whatever feels comfortable.',
+  'sec-5': 'Activity 5 of 5 — Real World. Where have you come across the word sustainable? Tick any that apply — or leave them all blank if you have not really heard it before. Either is completely fine.',
+  'sec-6': 'All done! Here is a summary of what you explored today. You can send your results to your teacher by entering their email address and pressing the Open in Gmail button.',
+};
+
+function toggleTTS() {
+  if (!('speechSynthesis' in window)) {
+    alert('Sorry — text-to-speech is not available in this browser. Try Chrome or Edge.');
+    return;
+  }
+  if (ttsOn) {
+    window.speechSynthesis.cancel();
+    setTTSState(false);
+    return;
+  }
+  const active = document.querySelector('.section.active');
+  const text = active ? (TTS_TEXT[active.id] || '') : '';
+  if (!text) return;
+
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'en-GB';
+  utter.rate = 0.88;
+  utter.pitch = 1.05;
+
+  // Prefer a UK English voice
+  function speak() {
+    const voices = window.speechSynthesis.getVoices();
+    const voice = voices.find(v => v.lang === 'en-GB' && v.localService) ||
+                  voices.find(v => v.lang === 'en-GB') ||
+                  voices.find(v => v.lang.startsWith('en'));
+    if (voice) utter.voice = voice;
+    utter.onstart = () => setTTSState(true);
+    utter.onend   = () => setTTSState(false);
+    utter.onerror = () => setTTSState(false);
+    window.speechSynthesis.speak(utter);
+  }
+
+  // Voices may not be loaded yet on first call
+  if (window.speechSynthesis.getVoices().length) {
+    speak();
+  } else {
+    window.speechSynthesis.onvoiceschanged = speak;
+  }
+}
+
+function setTTSState(speaking) {
+  ttsOn = speaking;
+  const btn = document.getElementById('tts-btn');
+  btn.textContent = speaking ? '⏹ Stop reading' : '🔊 Read aloud';
+  btn.classList.toggle('speaking', speaking);
+  btn.setAttribute('aria-label', speaking ? 'Stop reading aloud' : 'Read this page aloud');
+}
+
+// ─── HELPERS ───
+function v(id) { return (document.getElementById(id)||{}).value?.trim() || ''; }
+
+// ─── INIT ───
+document.getElementById('sc-total').textContent = ITEMS.length;
+loadSort(0);
+</script>
+</body>
+</html>
